@@ -1,0 +1,13 @@
+.products.wrapper.grid-container.gap-7.mt-8.mb-20
+  %aside.col-span-full.m-0.md:col-span-3.lg:col-span-2
+    - if "products" == params[:controller] && @taxon
+      = render 'shared/search/filters', taxon: @taxon
+    - else
+      = render 'shared/navigation/taxonomies', taxon: @taxon
+      = render 'shared/search/filters', taxon: @taxon
+  %section.products_section.col-span-full.md:col-span-9.lg:col-span-10
+    - if params[:keywords] && @products.empty?
+      %h6
+        = t('spree.no_products_found')
+    - else
+      = render 'products', products: @products, taxon: @taxon

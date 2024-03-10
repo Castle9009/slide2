@@ -1,3 +1,54 @@
+GIT
+  remote: https://github.com/solidusio-contrib/solidus_affirm.git
+  revision: ac5c5f1e182e8e9aad0341894fef7c184585cee5
+  specs:
+    solidus_affirm (0.0.1)
+      active_model_serializers (~> 0.10)
+      affirm-ruby (~> 1.1.0)
+      solidus_core (>= 2.0, < 5)
+      solidus_support (>= 0.8.1, < 1)
+
+GIT
+  remote: https://github.com/solidusio-contrib/solidus_klarna_payments.git
+  revision: bc1d14b9d80f2e9f0c8463fe014bca702b4f4519
+  specs:
+    solidus_klarna_payments (0.1.1)
+      activemerchant
+      deface
+      klarna_proxy
+      solidus_core (>= 2.0.0, < 5)
+      solidus_support (~> 0.9)
+
+GIT
+  remote: https://github.com/solidusio-contrib/solidus_product_assembly.git
+  revision: 480344cfe70a215885d4a2fb40f969cbb93a46f2
+  specs:
+    solidus_product_assembly (1.4.0)
+      deface
+      solidus_core (>= 3.2)
+      solidus_support (~> 0.8)
+
+GIT
+  remote: https://github.com/solidusio-contrib/solidus_sitemap.git
+  revision: 86d700ede84a43b6ee87ea94909d36d85eab4c05
+  specs:
+    solidus_sitemap (1.0.0)
+      sitemap_generator (~> 6.0)
+      solidus_core (>= 2.0.0, < 5)
+      solidus_support (~> 0.5)
+
+GIT
+  remote: https://github.com/solidusio/solidus_subscriptions.git
+  revision: 1149f416b1be2a854296a0802adad94f1f92b067
+  specs:
+    solidus_subscriptions (2.0.2)
+      deface
+      httparty (~> 0.18)
+      i18n
+      solidus_core (>= 2.11, < 5)
+      solidus_support (~> 0.9)
+      state_machines
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -50,9 +101,20 @@ GEM
       erubi (~> 1.11)
       rails-dom-testing (~> 2.2)
       rails-html-sanitizer (~> 1.6)
+    active_model_serializers (0.10.14)
+      actionpack (>= 4.1)
+      activemodel (>= 4.1)
+      case_transform (>= 0.2)
+      jsonapi-renderer (>= 0.1.1.beta1, < 0.3)
     activejob (7.1.3.2)
       activesupport (= 7.1.3.2)
       globalid (>= 0.3.6)
+    activemerchant (1.133.0)
+      activesupport (>= 4.2)
+      builder (>= 2.1.2, < 4.0.0)
+      i18n (>= 0.6.9)
+      nokogiri (~> 1.4)
+      rexml (~> 3.2.5)
     activemodel (7.1.3.2)
       activesupport (= 7.1.3.2)
     activerecord (7.1.3.2)
@@ -75,14 +137,34 @@ GEM
       minitest (>= 5.1)
       mutex_m
       tzinfo (~> 2.0)
+    acts_as_list (1.1.0)
+      activerecord (>= 4.2)
     addressable (2.8.6)
       public_suffix (>= 2.0.2, < 6.0)
+    affirm-ruby (1.1.3)
+      faraday
+      faraday_middleware
+      virtus (~> 1.0, >= 1.0.0)
+    ast (2.4.2)
+    autotest (5.0.0)
+      minitest-autotest (~> 1.0)
+    awesome_nested_set (3.6.0)
+      activerecord (>= 4.0.0, < 7.2)
+    axiom-types (0.1.1)
+      descendants_tracker (~> 0.0.4)
+      ice_nine (~> 0.11.0)
+      thread_safe (~> 0.3, >= 0.3.1)
     base64 (0.2.0)
+    batch-loader (2.0.2)
+    bcrypt (3.1.20)
     bigdecimal (3.1.6)
     bindex (0.8.1)
     bootsnap (1.18.3)
       msgpack (~> 1.2)
     builder (3.2.4)
+    cancancan (3.5.0)
+    canonical-rails (0.2.15)
+      actionview (>= 4.1, <= 7.2)
     capybara (3.40.0)
       addressable
       matrix
@@ -92,20 +174,129 @@ GEM
       rack-test (>= 0.6.3)
       regexp_parser (>= 1.5, < 3.0)
       xpath (~> 3.2)
+    capybara-screenshot (1.0.26)
+      capybara (>= 1.0, < 4)
+      launchy
+    carmen (1.1.3)
+      activesupport (>= 3.0.0)
+    case_transform (0.2)
+      activesupport
+    childprocess (5.0.0)
+    climate_control (0.2.0)
+    coercible (1.0.0)
+      descendants_tracker (~> 0.0.1)
+    coffee-rails (5.0.0)
+      coffee-script (>= 2.2.0)
+      railties (>= 5.2.0)
+    coffee-script (2.4.1)
+      coffee-script-source
+      execjs
+    coffee-script-source (1.12.2)
     concurrent-ruby (1.2.3)
     connection_pool (2.4.1)
     crass (1.0.6)
+    dalli (3.2.8)
+    database_cleaner (2.0.2)
+      database_cleaner-active_record (>= 2, < 3)
+    database_cleaner-active_record (2.1.0)
+      activerecord (>= 5.a)
+      database_cleaner-core (~> 2.0.0)
+    database_cleaner-core (2.0.1)
     date (3.3.4)
     debug (1.9.1)
       irb (~> 1.10)
       reline (>= 0.3.8)
-    drb (2.2.0)
-      ruby2_keywords
+    deface (1.9.0)
+      actionview (>= 5.2)
+      nokogiri (>= 1.6)
+      polyglot
+      railties (>= 5.2)
+      rainbow (>= 2.1.0)
+    descendants_tracker (0.0.4)
+      thread_safe (~> 0.3, >= 0.3.1)
+    devise (4.9.3)
+      bcrypt (~> 3.0)
+      orm_adapter (~> 0.1)
+      railties (>= 4.1.0)
+      responders
+      warden (~> 1.2.3)
+    devise-encryptable (0.2.0)
+      devise (>= 2.1.0)
+    diff-lcs (1.5.1)
+    discard (1.3.0)
+      activerecord (>= 4.2, < 8)
+    drb (2.2.1)
+    equalizer (0.0.11)
     erubi (1.12.0)
+    erubis (2.7.0)
+    execjs (2.9.1)
+    factory_bot (6.4.6)
+      activesupport (>= 5.0.0)
+    factory_bot_rails (6.4.3)
+      factory_bot (~> 6.4)
+      railties (>= 5.0.0)
+    faraday (1.10.3)
+      faraday-em_http (~> 1.0)
+      faraday-em_synchrony (~> 1.0)
+      faraday-excon (~> 1.1)
+      faraday-httpclient (~> 1.0)
+      faraday-multipart (~> 1.0)
+      faraday-net_http (~> 1.0)
+      faraday-net_http_persistent (~> 1.0)
+      faraday-patron (~> 1.0)
+      faraday-rack (~> 1.0)
+      faraday-retry (~> 1.0)
+      ruby2_keywords (>= 0.0.4)
+    faraday-em_http (1.0.0)
+    faraday-em_synchrony (1.0.0)
+    faraday-excon (1.1.0)
+    faraday-httpclient (1.0.1)
+    faraday-multipart (1.0.4)
+      multipart-post (~> 2)
+    faraday-net_http (1.0.1)
+    faraday-net_http_persistent (1.2.0)
+    faraday-patron (1.0.0)
+    faraday-rack (1.0.0)
+    faraday-retry (1.0.3)
+    faraday_middleware (1.2.0)
+      faraday (~> 1.0)
+    ffaker (2.23.0)
+    ffi (1.16.3)
+    font-awesome-rails (4.7.0.8)
+      railties (>= 3.2, < 8.0)
+    friendly_id (5.5.1)
+      activerecord (>= 4.0.0)
     globalid (1.2.1)
       activesupport (>= 6.1)
-    i18n (1.14.1)
+    graphql (1.12.24)
+    haml (6.3.0)
+      temple (>= 0.8.2)
+      thor
+      tilt
+    haml-rails (2.1.0)
+      actionpack (>= 5.1)
+      activesupport (>= 5.1)
+      haml (>= 4.0.6)
+      railties (>= 5.1)
+    handlebars_assets (0.23.9)
+      execjs (~> 2.0)
+      sprockets (>= 2.0.0)
+      tilt (>= 1.2)
+    html2haml (2.3.0)
+      erubis (~> 2.7.0)
+      haml (>= 4.0)
+      nokogiri (>= 1.6.0)
+      ruby_parser (~> 3.5)
+    httparty (0.21.0)
+      mini_mime (>= 1.0.0)
+      multi_xml (>= 0.5.2)
+    i18n (1.14.3)
       concurrent-ruby (~> 1.0)
+      racc (~> 1.7)
+    ice_nine (0.11.2)
+    image_processing (1.12.2)
+      mini_magick (>= 4.9.5, < 5)
+      ruby-vips (>= 2.0.17, < 3)
     importmap-rails (2.0.1)
       actionpack (>= 6.0.0)
       activesupport (>= 6.0.0)
@@ -117,6 +308,38 @@ GEM
     jbuilder (2.11.5)
       actionview (>= 5.0.0)
       activesupport (>= 5.0.0)
+    jquery-rails (4.6.0)
+      rails-dom-testing (>= 1, < 3)
+      railties (>= 4.2.0)
+      thor (>= 0.14, < 2.0)
+    json (2.7.1)
+    jsonapi-renderer (0.2.2)
+    kaminari (1.2.2)
+      activesupport (>= 4.1.0)
+      kaminari-actionview (= 1.2.2)
+      kaminari-activerecord (= 1.2.2)
+      kaminari-core (= 1.2.2)
+    kaminari-actionview (1.2.2)
+      actionview
+      kaminari-core (= 1.2.2)
+    kaminari-activerecord (1.2.2)
+      activerecord
+      kaminari-core (= 1.2.2)
+    kaminari-core (1.2.2)
+    kaminari-i18n (0.5.0)
+      kaminari
+      rails
+    klarna_proxy (0.9.3)
+    kt-paperclip (7.2.2)
+      activemodel (>= 4.2.0)
+      activesupport (>= 4.2.0)
+      marcel (~> 1.0.1)
+      mime-types
+      terrapin (>= 0.6.0, < 2.0)
+    language_server-protocol (3.17.0.3)
+    launchy (3.0.0)
+      addressable (~> 2.8)
+      childprocess (~> 5.0)
     loofah (2.22.0)
       crass (~> 1.0.2)
       nokogiri (>= 1.12.0)
@@ -125,11 +348,31 @@ GEM
       net-imap
       net-pop
       net-smtp
-    marcel (1.0.3)
+    marcel (1.0.4)
     matrix (0.4.2)
+    method_source (1.0.0)
+    mime-types (3.5.2)
+      mime-types-data (~> 3.2015)
+    mime-types-data (3.2024.0305)
+    mimemagic (0.3.10)
+      nokogiri (~> 1)
+      rake
+    mini_magick (4.12.0)
     mini_mime (1.1.5)
     minitest (5.22.2)
+    minitest-autotest (1.1.1)
+      minitest-server (~> 1.0)
+      path_expander (~> 1.0)
+    minitest-server (1.0.8)
+      drb (~> 2.0)
+      minitest (~> 5.16)
+    monetize (1.13.0)
+      money (~> 6.12)
+    money (6.18.0)
+      i18n (>= 0.6.4, <= 2)
     msgpack (1.7.2)
+    multi_xml (0.6.0)
+    multipart-post (2.4.0)
     mutex_m (0.2.0)
     net-imap (0.4.10)
       date
@@ -143,8 +386,22 @@ GEM
     nio4r (2.7.0)
     nokogiri (1.16.2-x86_64-linux)
       racc (~> 1.4)
-    pg (1.5.5)
-    psych (5.1.2)
+    omnes (0.2.2)
+    orm_adapter (0.5.0)
+    paperclip (6.1.0)
+      activemodel (>= 4.2.0)
+      activesupport (>= 4.2.0)
+      mime-types
+      mimemagic (~> 0.3.0)
+      terrapin (~> 0.6.0)
+    parallel (1.24.0)
+    parser (3.3.0.5)
+      ast (~> 2.4.1)
+      racc
+    path_expander (1.1.1)
+    pg (1.5.6)
+    polyglot (0.3.5)
+    psych (4.0.6)
       stringio
     public_suffix (5.0.4)
     puma (6.4.2)
@@ -172,6 +429,10 @@ GEM
       activesupport (= 7.1.3.2)
       bundler (>= 1.15.0)
       railties (= 7.1.3.2)
+    rails-controller-testing (1.0.5)
+      actionpack (>= 5.0.1.rc1)
+      actionview (>= 5.0.1.rc1)
+      activesupport (>= 5.0.1.rc1)
     rails-dom-testing (2.2.0)
       activesupport (>= 5.0.0)
       minitest
@@ -179,6 +440,9 @@ GEM
     rails-html-sanitizer (1.6.0)
       loofah (~> 2.21)
       nokogiri (~> 1.14)
+    rails-i18n (7.0.8)
+      i18n (>= 0.7, < 2)
+      railties (>= 6.0.0, < 8)
     railties (7.1.3.2)
       actionpack (= 7.1.3.2)
       activesupport (= 7.1.3.2)
@@ -187,20 +451,174 @@ GEM
       rake (>= 12.2)
       thor (~> 1.0, >= 1.2.2)
       zeitwerk (~> 2.6)
+    rainbow (3.1.1)
     rake (13.1.0)
+    ransack (4.1.1)
+      activerecord (>= 6.1.5)
+      activesupport (>= 6.1.5)
+      i18n
     rdoc (6.6.2)
       psych (>= 4.0.0)
     regexp_parser (2.9.0)
     reline (0.4.3)
       io-console (~> 0.5)
+    responders (3.1.1)
+      actionpack (>= 5.2)
+      railties (>= 5.2)
     rexml (3.2.6)
+    rspec-activemodel-mocks (1.1.0)
+      activemodel (>= 3.0)
+      activesupport (>= 3.0)
+      rspec-mocks (>= 2.99, < 4.0)
+    rspec-core (3.13.0)
+      rspec-support (~> 3.13.0)
+    rspec-expectations (3.13.0)
+      diff-lcs (>= 1.2.0, < 2.0)
+      rspec-support (~> 3.13.0)
+    rspec-mocks (3.13.0)
+      diff-lcs (>= 1.2.0, < 2.0)
+      rspec-support (~> 3.13.0)
+    rspec-rails (6.1.1)
+      actionpack (>= 6.1)
+      activesupport (>= 6.1)
+      railties (>= 6.1)
+      rspec-core (~> 3.12)
+      rspec-expectations (~> 3.12)
+      rspec-mocks (~> 3.12)
+      rspec-support (~> 3.12)
+    rspec-support (3.13.1)
+    rubocop (1.61.0)
+      json (~> 2.3)
+      language_server-protocol (>= 3.17.0)
+      parallel (~> 1.10)
+      parser (>= 3.3.0.2)
+      rainbow (>= 2.2.2, < 4.0)
+      regexp_parser (>= 1.8, < 3.0)
+      rexml (>= 3.2.5, < 4.0)
+      rubocop-ast (>= 1.30.0, < 2.0)
+      ruby-progressbar (~> 1.7)
+      unicode-display_width (>= 2.4.0, < 3.0)
+    rubocop-ast (1.31.1)
+      parser (>= 3.3.0.4)
+    rubocop-capybara (2.20.0)
+      rubocop (~> 1.41)
+    rubocop-factory_bot (2.25.1)
+      rubocop (~> 1.41)
+    rubocop-performance (1.20.2)
+      rubocop (>= 1.48.1, < 2.0)
+      rubocop-ast (>= 1.30.0, < 2.0)
+    rubocop-rails (2.24.0)
+      activesupport (>= 4.2.0)
+      rack (>= 1.1)
+      rubocop (>= 1.33.0, < 2.0)
+      rubocop-ast (>= 1.31.1, < 2.0)
+    rubocop-rspec (2.27.1)
+      rubocop (~> 1.40)
+      rubocop-capybara (~> 2.17)
+      rubocop-factory_bot (~> 2.22)
+    ruby-progressbar (1.13.0)
+    ruby-vips (2.2.1)
+      ffi (~> 1.12)
     ruby2_keywords (0.0.5)
+    ruby_parser (3.21.0)
+      racc (~> 1.5)
+      sexp_processor (~> 4.16)
     rubyzip (2.3.2)
+    sass-rails (6.0.0)
+      sassc-rails (~> 2.1, >= 2.1.1)
+    sassc (2.4.0)
+      ffi (~> 1.9)
+    sassc-rails (2.1.2)
+      railties (>= 4.0.0)
+      sassc (>= 2.0)
+      sprockets (> 3.0)
+      sprockets-rails
+      tilt
     selenium-webdriver (4.18.1)
       base64 (~> 0.2)
       rexml (~> 3.2, >= 3.2.5)
       rubyzip (>= 1.2.2, < 3.0)
       websocket (~> 1.0)
+    sexp_processor (4.17.1)
+    sitemap_generator (6.3.0)
+      builder (~> 3.0)
+    solidus_admin (0.0.0)
+    solidus_api (4.3.0)
+      jbuilder (~> 2.8)
+      kaminari-activerecord (~> 1.1)
+      responders
+      solidus_core (= 4.3.0)
+    solidus_auth_devise (2.5.9)
+      deface (~> 1.0)
+      devise (~> 4.1)
+      devise-encryptable (= 0.2.0)
+      solidus_core (>= 3, < 5)
+      solidus_support (~> 0.5)
+    solidus_backend (4.3.0)
+      font-awesome-rails (~> 4.0)
+      handlebars_assets (~> 0.23)
+      jbuilder (~> 2.8)
+      jquery-rails
+      kaminari (~> 1.1)
+      responders
+      sassc-rails
+      solidus_api (= 4.3.0)
+      solidus_core (= 4.3.0)
+    solidus_core (4.3.0)
+      actionmailer (>= 7.0, < 7.2)
+      actionpack (>= 7.0, < 7.2)
+      actionview (>= 7.0, < 7.2)
+      activejob (>= 7.0, < 7.2)
+      activemerchant (~> 1.66)
+      activemodel (>= 7.0, < 7.2)
+      activerecord (>= 7.0, < 7.2)
+      activestorage (>= 7.0, < 7.2)
+      activesupport (>= 7.0, < 7.2)
+      acts_as_list (< 2.0)
+      awesome_nested_set (~> 3.3)
+      cancancan (>= 2.2, < 4.0)
+      carmen (~> 1.1.0)
+      discard (~> 1.0)
+      friendly_id (~> 5.0)
+      image_processing (~> 1.10)
+      kaminari-activerecord (~> 1.1)
+      kt-paperclip (>= 6.3, < 8)
+      mini_magick (~> 4.10)
+      monetize (~> 1.8)
+      omnes (~> 0.2.2)
+      psych (>= 4.0.1, < 5.0)
+      railties (>= 7.0, < 7.2)
+      ransack (~> 4.0)
+      sprockets-rails
+      state_machines-activerecord (~> 0.6)
+    solidus_graphql_api (0.3.1)
+      batch-loader (~> 2.0)
+      graphql (>= 1.10, < 1.13)
+      solidus_core (>= 3.2, < 5)
+      solidus_support (~> 0.6)
+    solidus_i18n (2.2.0)
+      solidus_core (>= 1.1, < 5)
+      solidus_support (~> 0.4)
+    solidus_prototypes (1.4.0)
+      deface
+      solidus_backend (>= 3.2.0, < 5)
+      solidus_core (>= 3.2.0, < 5)
+      solidus_support (~> 0.4)
+    solidus_stripe (5.0.2)
+      solidus_core (>= 3.2, < 5)
+      solidus_support (~> 0.8)
+      stripe (~> 8.0)
+    solidus_support (0.10.1)
+    solidus_webhooks (0.4.2)
+      solidus_api (>= 2.0.0, < 5)
+      solidus_core (>= 2.0.0, < 5)
+      solidus_support (~> 0.6)
+    solidus_zip_zones (0.1.0)
+      deface (~> 1.0)
+      rails
+      solidus_backend (>= 1.0, < 5.0)
+      solidus_core (>= 1.0, < 5.0)
+      solidus_support (~> 0.5)
     sprockets (4.2.1)
       concurrent-ruby (~> 1.0)
       rack (>= 2.2.4, < 4)
@@ -208,17 +626,47 @@ GEM
       actionpack (>= 5.2)
       activesupport (>= 5.2)
       sprockets (>= 3.0.0)
+    state_machines (0.6.0)
+    state_machines-activemodel (0.9.0)
+      activemodel (>= 6.0)
+      state_machines (>= 0.6.0)
+    state_machines-activerecord (0.9.0)
+      activerecord (>= 6.0)
+      state_machines-activemodel (>= 0.9.0)
     stimulus-rails (1.3.3)
       railties (>= 6.0.0)
     stringio (3.1.0)
+    stripe (8.7.0)
+    tailwindcss-rails (2.3.0-x86_64-linux)
+      railties (>= 6.0.0)
+    temple (0.10.3)
+    terrapin (0.6.0)
+      climate_control (>= 0.0.3, < 1.0)
     thor (1.3.1)
+    thread_safe (0.3.6)
+    tilt (2.3.0)
     timeout (0.4.1)
+    truncate_html (0.9.3)
     turbo-rails (2.0.4)
       actionpack (>= 6.0.0)
       activejob (>= 6.0.0)
       railties (>= 6.0.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
+    uglifier (4.2.0)
+      execjs (>= 0.3.0, < 3)
+    unicode-display_width (2.5.0)
+    view_component (3.11.0)
+      activesupport (>= 5.2.0, < 8.0)
+      concurrent-ruby (~> 1.0)
+      method_source (~> 1.0)
+    virtus (1.0.5)
+      axiom-types (~> 0.1)
+      coercible (~> 1.0)
+      descendants_tracker (~> 0.0, >= 0.0.3)
+      equalizer (~> 0.0, >= 0.0.9)
+    warden (1.2.9)
+      rack (>= 2.0.9)
     web-console (4.2.1)
       actionview (>= 6.0.0)
       activemodel (>= 6.0.0)
@@ -237,23 +685,70 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
+  autotest
   bootsnap
+  canonical-rails
   capybara
+  capybara-screenshot (~> 1.0)
+  coffee-rails
+  dalli
+  database_cleaner (~> 2.0)
   debug
+  factory_bot (>= 4.8)
+  factory_bot_rails
+  ffaker (~> 2.13)
+  haml
+  haml-rails (~> 2.0)
+  html2haml
+  image_processing (~> 1.2)
   importmap-rails
   jbuilder
+  kaminari-i18n
+  minitest
+  paperclip
   pg (~> 1.1)
   puma (>= 5.0)
-  rails (~> 7.1.3, >= 7.1.3.2)
+  rails (~> 7.1)
+  rails-controller-testing (~> 1.0.5)
+  rails-i18n
+  responders
+  rspec-activemodel-mocks (~> 1.1.0)
+  rspec-rails
+  rubocop (~> 1.0)
+  rubocop-performance (~> 1.5)
+  rubocop-rails (~> 2.3)
+  rubocop-rspec (~> 2.0)
+  sass-rails
   selenium-webdriver
+  solidus_admin
+  solidus_affirm!
+  solidus_api
+  solidus_auth_devise (~> 2.5)
+  solidus_backend
+  solidus_core (= 4.3)
+  solidus_graphql_api
+  solidus_i18n
+  solidus_klarna_payments!
+  solidus_product_assembly!
+  solidus_prototypes
+  solidus_sitemap!
+  solidus_stripe
+  solidus_subscriptions!
+  solidus_support
+  solidus_webhooks
+  solidus_zip_zones
   sprockets-rails
   stimulus-rails
+  tailwindcss-rails
+  truncate_html
   turbo-rails
   tzinfo-data
+  uglifier (>= 1.0.3)
+  view_component (~> 3.0)
   web-console
 
 RUBY VERSION
-   ruby 3.0.6p216
+   ruby 3.2.3p157
 
 BUNDLED WITH
-   2.2.33
+   2.4.19

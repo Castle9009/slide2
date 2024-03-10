@@ -1,0 +1,77 @@
+- base_classes = 'flex flex-col gap-y-3 border-b-[1px] pb-6 border-b-gray-mid md:gap-y-6'
+- classes = defined?(additional_classes) && additional_classes.present? ? "#{base_classes} #{additional_classes}" : base_classes
+%div{:class => "address-inputs #{classes}"}
+  .text-input
+    = form.label :name, "#{I18n.t("spree.name")}:"
+    = form.text_field :name, required: true, autofocus: true, autocomplete: "#{address_type} given-name"
+  - if Spree::Config[:company]
+    .text-input
+      = form.label :company, "#{I18n.t("spree.company")}:"
+      = form.text_field :company, autocomplete: "#{address_type} organization"
+  .text-input
+    = form.label :address1, "#{I18n.t("spree.street_address")}:"
+    = form.text_field :address1, required: true, autocomplete: "#{address_type} address-line1"
+  .text-input
+    = form.label :address2, "#{I18n.t("spree.street_address_2")}:"
+    = form.text_field :address2, autocomplete: "#{address_type} address-line2"
+  .text-input
+    = form.label :city, "#{I18n.t("spree.city")}:"
+    = form.text_field :city, required: true, autocomplete: "#{address_type} address-level2"
+  .flex.flex-col.gap-3.md:gap-6.md:flex-row
+    .select-input.w-full
+      = form.label :country_id, "#{I18n.t("spree.country")}:"
+      = form.collection_select(                                         |
+          :country_id,                                                  |
+          available_countries,                                          |
+          :id,                                                          |
+          :name,                                                        |
+          {},                                                           |
+          autocomplete: "#{address_type} country-name",                 |
+          class: 'js-trigger-state-change w-full',                      |
+          required: true,                                               |
+          "data-state-container": "##{address_type} .js-address-fields" |
+        )                                                               |
+    - if Spree::Config[:address_requires_state]
+      - have_states = !address.country.states.empty?
+      %span.js-address-fields.w-full{:style => "display: none;"}
+        .select-input.w-full
+          = form.label :state_id, "#{I18n.t("spree.state")}:"
+          = form.collection_select(                           |
+              :state_id,                                      |
+              address.country.states,                         |
+              :id,                                            |
+              :name,                                          |
+              { include_blank: true },                        |
+              autocomplete: "#{address_type} address-level1", |
+              class: 'required w-full',                       |
+              disabled: !have_states,                         |
+              required: false                                 |
+            )                                                 |
+        = form.text_field(                                 |
+            :state_name,                                   |
+            class: !have_states ? 'required' : '',         |
+            style: have_states ? 'display: none;' : '',    |
+            disabled: have_states,                         |
+            autocomplete: "#{address_type} address-level1" |
+          )                                                |
+      %noscript
+        = form.text_field(                                  |
+            :state_name,                                    |
+            class: 'required',                              |
+            autocomplete: "#{address_type} address-level1", |
+            required: true                                  |
+          )                                                 |
+  .text-input
+    = form.label :zipcode, "#{I18n.t("spree.zip")}:"
+    = form.text_field :zipcode,                   |
+      required: address.require_zipcode?,         |
+      autocomplete: "#{address_type} postal-code" |
+  .text-input
+    = form.label :phone, "#{I18n.t("spree.phone")}:"
+    = form.telephone_field :phone,             |
+      required: address.require_phone?,        |
+      autocomplete: "#{address_type} home tel" |
+  - if Spree::Config[:alternative_shipping_phone]
+    .text-input
+      = form.label :alternative_phone, "#{I18n.t("spree.alternative_phone")}:"
+      = form.telephone_field :alternative_phone, autocomplete: "#{address_type} tel"

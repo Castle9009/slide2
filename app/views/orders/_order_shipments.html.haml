@@ -1,0 +1,21 @@
+.order-shipments
+  .flex.items-center.gap-x-3.mb-6
+    %h3.order-shipments__title.font-sans-md.text-body.lg:text-body-md
+      = title
+    = link_to(                                                     |
+        t('spree.actions.edit'),                                   |
+        checkout_state_path(:delivery),                            |
+        { class: 'order-shipments__edit  underline text-body-md' } |
+      ) unless @order.completed?                                   |
+  %ul.order-shipments__info.flex.flex-col.gap-y-2
+    - order.shipments.each do |shipment|
+      %li
+        = t(                                                      |
+            'spree.shipment_details',                             |
+            stock_location: shipment.stock_location.name,         |
+            shipping_method: shipment.selected_shipping_rate.name |
+          )                                                       |
+        - if order.shipped? && link_to_tracking(shipment)
+          .order-shipments__info__tracking
+            %h4= t('spree.tracking')
+            %p= link_to_tracking(shipment)

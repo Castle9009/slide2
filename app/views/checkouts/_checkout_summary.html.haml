@@ -1,0 +1,54 @@
+- dl_classes = 'flex items-center justify-between p-3 [&>dd]:font-sans-md'
+%section#checkout-summary.checkout-summary.p-6.bg-gray-50.h-full.text-black.dark:bg-gray-800.dark:text-sand
+  %h2.checkout-summary__title.font-serif.mb-6.text-h6.md:text-h5
+    = t('spree.order_summary')
+  .mb-6
+    - if order.state == 'payment'
+      = render 'orders/coupon_code'
+  %dl
+    .pb-7.border-b-gray-200{:class => "border-b-[1px]"}
+      #item-total{:class => "checkout-summary__entry #{dl_classes}"}
+        %dt
+          = t('spree.item_total')
+          \:
+        %dd= order.display_item_total.to_html
+      - if order.line_item_adjustments.nonzero.exists?
+        - order.line_item_adjustments.nonzero.promotion.eligible.group_by(&:label).each do |label, adjustments|
+          %div{:class => "checkout-summary__entry #{dl_classes}"}
+            %dt= label
+            %dd= Spree::Money.new(adjustments.sum(&:amount), currency: order.currency).to_html
+      - order.all_adjustments.nonzero.tax.eligible.group_by(&:label).each do |label, adjustments|
+        %div{:class => "checkout-summary__entry #{dl_classes}"}
+          %dt= label
+          %dd= Spree::Money.new(adjustments.sum(&:amount), currency: order.currency).to_html
+      - if order.passed_checkout_step?("delivery") && order.shipments.any?
+        %div{:class => "checkout-summary__entry #{dl_classes}"}
+          %dt
+            = t('spree.shipping_total')
+            \:
+          %dd= Spree::Money.new(order.shipments.to_a.sum(&:cost), currency: order.currency).to_html
+        - if order.shipment_adjustments.nonzero.exists?
+          - order.shipment_adjustments.nonzero.promotion.eligible.group_by(&:label).each do |label, adjustments|
+            %div{:class => "checkout-summary__entry #{dl_classes}"}
+              %dt
+                = label
+                \:
+              %dd= Spree::Money.new(adjustments.sum(&:amount), currency: order.currency).to_html
+      - if order.adjustments.nonzero.non_tax.eligible.exists?
+        #summary-order-charges{:class => "checkout-summary__entry #{dl_classes} font-sans-md"}
+          - order.adjustments.nonzero.non_tax.eligible.each do |adjustment|
+            %dt
+              = adjustment.label
+              \:
+            %dd.text-primary= adjustment.display_amount.to_html
+      - if order.total_applicable_store_credit > 0.0
+        %div{:class => "checkout-summary__entry #{dl_classes}"}
+          %dt
+            = t('spree.store_credit.store_credit')
+            \:
+          %dd= order.display_total_applicable_store_credit.to_html
+    %div{:class => "checkout-summary__total #{dl_classes} pt-7"}
+      %dt.text-body-20
+        = t('spree.order_total')
+        \:
+      %dd.text-body-20= order.display_order_total_after_store_credit.to_html

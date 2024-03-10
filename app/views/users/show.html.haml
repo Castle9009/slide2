@@ -1,0 +1,52 @@
+- table_head_classes = 'p-3 pb-5'
+- table_cells_classes = 'py-5 px-3 leading-none min-w-[150px]'
+.wrapper.grid-container.py-12.space-y-10.md:space-y-14
+  .col-span-full.space-y-4
+    %h1.font-serif.text-h4.md:text-h3 My account
+    .flex.flex-wrap.flex-auto.gap-4
+      = @user.email
+      = form_with(url: logout_path, method: Devise.sign_out_via, local: true) do
+        = button_tag(t("spree.logout"), class: 'transition-all duration-300 text-black hover:!text-red-500 dark:text-sand underline')
+  .col-span-full.grid-container
+    = render 'users/users_menu'
+    .col-span-full.md:col-span-10.md:col-start-3
+      %h2.font-serif.text-h4.md:text-h4.mb-6= I18n.t('spree.my_orders')
+      - if @orders.present?
+        .bg-white.rounded-xl.border.border-gray-300.p-6.relative.overflow-auto.no-scrollbar.dark:bg-black.dark:border-gray-700
+          %table.border-collapse.w-full.table-auto
+            %thead.border-b.border-gray-mid.text-left.dark:border-gray-400
+              %tr
+                %th
+                = table_head_classes
+                "&gt;#{I18n.t(:number, scope: 'activerecord.attributes.spree/order')}
+              %th
+              = table_head_classes
+              "&gt;#{I18n.t('spree.date')}
+            %th
+            = table_head_classes
+            "&gt;#{I18n.t('spree.status')}
+          %th
+          = table_head_classes
+          "&gt;#{I18n.t('spree.payment_state')}
+        %th
+        = table_head_classes
+        "&gt;#{I18n.t('spree.shipment_state')}
+      %th
+      = table_head_classes
+      "&gt;#{I18n.t('spree.total')}
+%tbody{:class => "[>tr:not(:last-child)]:border-b [>tr:not(:last-child)]:border-gray-mid"}
+  - @orders.each do |order|
+    %tr
+      %td
+      = table_cells_classes
+      "&gt;#{link_to order.number, order_url(order), class: 'hover:text-red-500 transition-colors duration-200'}
+    %td
+    = table_cells_classes
+    "&gt;#{l order.completed_at.to_date}
+  %td
+  = table_cells_classes
+  "&gt;
+  .badge.badge-
+  = I18n.t(spree.order_state.#{order.state}).downcase
+  "&gt;
+  \#{I18n.t(spree.order_state.#{order.state}).titleize}

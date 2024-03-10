@@ -1,0 +1,21 @@
+= render partial: "solidus_paypal_commerce_platform/shared/javascript_sdk_tag", locals: {payment_method: payment_method}
+#paypal-button-container
+%div{"data-pp-amount" => "#{@order.total}", "data-pp-message" => "", "data-pp-placement" => "payment"}
+%input#payments_source_paypal_order_id{:name => "payment_source[#{payment_method.id}][paypal_order_id]", :type => "hidden"}/
+%input#payments_source_paypal_email{:name => "payment_source[#{payment_method.id}][paypal_email]", :type => "hidden"}/
+%input#payments_source_paypal_funding_source{:name => "payment_source[#{payment_method.id}][paypal_funding_source]", :type => "hidden"}/
+:javascript
+  SolidusPaypalCommercePlatform.api_key = "#{spree_current_user.try(:spree_api_key)}"
+  SolidusPaypalCommercePlatform.current_order_id = "#{@order.number}"
+  SolidusPaypalCommercePlatform.current_order_token = "#{@order.guest_token}"
+- unless payment_method.render_only_venmo_standalone?
+  :javascript
+    window.addEventListener('DOMContentLoaded', () => {
+      SolidusPaypalCommercePlatform.renderButton("#{payment_method.id}",#{raw payment_method.button_style.to_json})
+    })
+- if payment_method.venmo_standalone_enabled?
+  :javascript
+    window.addEventListener('DOMContentLoaded', () => {
+      SolidusPaypalCommercePlatform.renderVenmoStandalone("#{payment_method.id}",#{raw payment_method.button_style.to_json})
+    })
+#paypal_commerce_platform_overlay

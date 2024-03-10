@@ -1,0 +1,4 @@
+- currency = @order ? @order.currency : current_pricing_options.currency
+%script{"data-partner-attribution-id" => "#{SolidusPaypalCommercePlatform.config.partner_code}", :src => "#{payment_method.javascript_sdk_url(order: @order, currency: currency)}"}
+  :cdata
+    SolidusPaypalCommercePlatform.api_key = #{spree_current_user&.spree_api_key.to_json}

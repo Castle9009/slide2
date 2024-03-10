@@ -1,0 +1,14 @@
+%body
+  - promotions = product.possible_promotions
+  - if promotions.any?
+    %section.product-promotions
+      %h2= t('spree.promotions')
+      - promotions.each do |promotion|
+        %article
+          %header
+            %h3= promotion.name
+          %p= promotion.description
+          - if promotion.products.any?
+            %ul
+              - promotion.products.each do |product|
+                %li= link_to product.name, product_path(product)

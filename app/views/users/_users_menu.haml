@@ -1,0 +1,7 @@
+.col-span-full.md:col-span-2.relative.rounded-xl.overflow-auto
+  .relative.rounded-xl.overflow-auto
+    %ul.list-none.overscroll-x-scroll.flex.flex-row.md:flex-col.space-x-6.md:space-x-0.md:space-y-4
+      %li.flex-none.py-4.md:py-0
+        = link_to I18n.t('spree.my_orders'), account_path, class: "transition-all duration-300 text-black hover:!text-red-500 dark:text-sand underline"
+      %li.flex-none.py-4.md:py-0
+        = link_to I18n.t('spree.edit'), edit_account_path, class:"transition-all duration-300 text-black hover:!text-red-500 dark:text-sand underline"

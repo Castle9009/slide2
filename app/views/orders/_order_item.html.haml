@@ -1,0 +1,26 @@
+%article.order-item.flex.gap-y-5.gap-x-4.pb-5.last:border-b-gray-mid.last:pb-6{:class => "last:border-b-[1px]"}
+  .order-item__image.flex.justify-center.items-center.bg-gray-50.rounded-lg.w-full.h-full.aspect-square.md:rounded-xl{:class => "max-w-[70px] max-h-[70px] lg:max-w-[90px] lg:max-h-[90px]"}
+    = link_to(                                                                                   |
+        render(ImageComponent.new(                                                               |
+          image: item.variant.gallery.images.first || item.variant.product.gallery.images.first, |
+          size: :small                                                                           |
+        )),                                                                                      |
+        item.variant.product                                                                     |
+      )                                                                                          |
+  .flex.items-start.justify-between.w-full
+    .flex.flex-col.gap-y-2.lg:pt-3
+      = render(                                                      |
+          'orders/item_info',                                        |
+          line_item: item.variant.product,                           |
+          stock_info: false,                                         |
+          variant: item.variant,                                     |
+          classes: ["!gap-y-2 [&>h3]:text-body [&>h3]:font-sans-md"] |
+        )                                                            |
+      .order-item__price-single.text-body-sm
+        = item.single_money.to_html
+        (
+        %span.text-body-2xs ✕
+        = item.quantity
+        )
+    .order-item__price
+      %strong= item.display_amount.to_html

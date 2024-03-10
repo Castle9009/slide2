@@ -1,0 +1,6 @@
+.col-span-full{:class => "min-h-[50vh]"}
+  %h1.font-serif.text-h4.mb-5.md:text-h3
+    = t('spree.your_cart_is_empty')
+  %p.text-body-sm.mb-9.md:mb-14.md:text-body
+    You have no items in your shopping cart.
+  = render partial: "shared/call_to_action", :locals => { :label => t('spree.continue_shopping'), :url => products_path }

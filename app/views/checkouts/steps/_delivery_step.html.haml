@@ -1,0 +1,16 @@
+.delivery-step
+  %fieldset.delivery-step__delivery
+    = form.fields_for :shipments do |ship_form|
+      = render 'checkouts/steps/delivery_step/proposed_shipment', ship_form: ship_form
+    - if differentiator.try(:missing?)
+      = render "checkouts/steps/delivery_step/unshippable_items", items: differentiator.missing
+    - if Spree::Config[:shipping_instructions]
+      .textarea-input
+        = form.label :special_instructions, "#{I18n.t('spree.shipping_instructions')}:"
+        = form.text_area :special_instructions
+  .flex.justify-end.py-6
+    = form.button(                         |
+        I18n.t("spree.save_and_continue"), |
+        class: 'button-primary',           |
+        name: :commit                      |
+      )                                    |

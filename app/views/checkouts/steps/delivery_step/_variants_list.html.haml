@@ -1,0 +1,10 @@
+%ul.variants-list
+  - variants.each do |variant, quantity|
+    %li
+      = render(ImageComponent.new(                                                     |
+          image: variant.gallery.images.first || variant.product.gallery.images.first, |
+          size: :mini                                                                  |
+        ))                                                                             |
+    %li= variant.name
+    %li= quantity
+    %li= display_price(variant)

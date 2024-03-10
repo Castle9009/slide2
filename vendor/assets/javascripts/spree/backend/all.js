@@ -1,0 +1,17 @@
+// This is a manifest file that'll be compiled into including all the files listed below.
+// Add new JavaScript code in separate files in this directory and they'll automatically
+// be included in the compiled file accessible from http://example.com/assets/application.js
+// It's not advisable to add code directly here, but if you do, it'll appear at the bottom of the
+// the compiled file.
+//
+//= require jquery3
+//= require rails-ujs
+//= require spree/backend
+//= require_tree .
+//= require spree/backend/solidus_stripe
+//= require spree/backend/solidus_product_assembly
+//= require spree/backend/solidus_subscriptions
+//= require spree/backend/solidus_webhooks
+//= require spree/backend/solidus_affirm
+//= require spree/backend/solidus_prototypes
+//= require spree/backend/solidus_zip_zones

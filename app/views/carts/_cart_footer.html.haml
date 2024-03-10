@@ -1,0 +1,14 @@
+- order = order_form.object
+%footer.cart-footer
+  = render 'carts/cart_adjustments'
+  %p.cart-footer__total.flex.justify-between.mb-3.text-body-20.p-2
+    = t('spree.total')
+    \:
+    %span.font-sans-md= order.display_total
+  .cart-footer__primary-action
+    = order_form.button(                |
+        I18n.t('spree.checkout'),       |
+        class: 'button-primary w-full', |
+        id: 'checkout-link',            |
+        name: :checkout                 |
+      )                                 |

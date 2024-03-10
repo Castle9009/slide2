@@ -1,0 +1,19 @@
+%section.confirm-step
+  %fieldset.confirm-step__info
+    %legend.font-serif.text-h5.md:text-h4
+      = t('spree.confirm')
+    = render 'orders/order_details', order: @order
+  .terms_and_conditions.grid-container
+    .col-span-full.lg:col-start-2.lg:col-span-10.xl:col-start-3.xl:col-span-8
+      = render 'checkouts/terms_and_conditions'
+      = label_tag :accept_terms_and_conditions, class: 'checkbox-input mt-3' do
+        = check_box_tag :accept_terms_and_conditions, 'accepted', false
+        = t('spree.agree_to_terms_of_service')
+  .flex.justify-end.py-6.lg:justify-center
+    = button_tag(                    |
+        I18n.t('spree.place_order'), |
+        class: 'button-primary',     |
+        name: :commit,               |
+      )                              |
+:javascript
+  Solidus.disableSaveOnClick();

@@ -1,0 +1,5 @@
+- card = stripe_payment_method.card
+💳 #{card.brand}
+%span
+  **** **** **** #{card.last4}
+(#{t 'spree.expiration'}: #{card.exp_month}/#{card.exp_year})

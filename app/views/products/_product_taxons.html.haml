@@ -1,0 +1,9 @@
+- if !product.taxons.blank?
+  %section.product-taxons
+    %h2.product-taxons__title
+      = t('spree.look_for_similar_items')
+      \:
+    %ul.product-taxons__list
+      - product.taxons.each do |taxon|
+        %li
+          = link_to taxon.name, taxon_seo_url(taxon)

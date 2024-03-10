@@ -1,0 +1,7 @@
+= render 'shared/error_messages', target: @user
+%section.wrapper.grid-container.md:divide-x.divide-black
+  .col-span-6.login-or-guest.order-2.md:order-1.border-t.border-black.md:border-none
+    = render template: 'user_sessions/new'
+  - if Spree::Config[:allow_guest_checkout]
+    .col-span-6.order-1.md:order-2
+      = render 'checkout_guest_sessions/form'

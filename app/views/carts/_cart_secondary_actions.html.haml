@@ -1,0 +1,10 @@
+.col-span-full.mt-6
+  .flex.gap-x-2.items-center.justify-end
+    %svg.w-6.h-6.fill-black.dark:fill-white
+      %use{"xlink:href" => "#{image_path('remixicon.symbol.svg')}#ri-refresh-line"}
+    = order_form.button(                         |
+        t("spree.update"),                       |
+        class: 'body-md cursor-pointer',         |
+        id: 'update-button',                     |
+        'data-cart-page-target': 'updateButton', |
+      )                                          |

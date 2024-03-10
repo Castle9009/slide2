@@ -1,0 +1,10 @@
+- base_class = "product-availability".freeze
+- # Optional props
+- classes = local_assigns.fetch(:classes, [])
+- # Classes
+- class_names = classes.push(base_class).join(" ")
+- if product.master.can_supply?
+  %link{:href => "http://schema.org/InStock", :itemprop => "availability"}/
+- elsif product.variants.empty?
+  %span{:class => class_names, :href => "http://schema.org/OutOfStock", :itemprop => "availability"}
+    = t('spree.out_of_stock')
