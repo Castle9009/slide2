@@ -3,7 +3,10 @@ Rails.application.routes.draw do
 
   mount SolidusGraphqlApi::Engine, at: '/graphql'
   mount SolidusStripe::Engine, at: '/solidus_stripe'
-  scope(path: '/') { draw :storefront }
+  
+  constraints subdomain: "store" do
+    scope(path: '/') { draw :storefront }
+  end
   # This line mounts Spree's routes at the root of your application.
   # This means, any requests to URLs such as /products, will go to
   # Spree::ProductsController.

@@ -10,7 +10,7 @@
 //= require_tree .
 //= require spree/backend/solidus_stripe
 //= require spree/backend/solidus_product_assembly
-//= require spree/backend/solidus_subscriptions
+// require spree/backend/solidus_subscriptions
 //= require spree/backend/solidus_webhooks
 //= require spree/backend/solidus_affirm
 //= require spree/backend/solidus_prototypes

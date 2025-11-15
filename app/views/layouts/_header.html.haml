@@ -1,32 +1,23 @@
 %body
-  %header.wrapper.grid-container.w-full.px-5.lg:px-6.2xl:px-0{:class => "pt-2.5"}
-    .col-span-full.flex.items-center.justify-center.lg:justify-between.lg:gap-x-6{:class => "max-h-[70px]"}
-      .flex.items-center.justify-center.w-8.h-8.lg:py-2.lg:hidden
-        %button.inline-flex.flex-col.gap-y-2.items-center.p-2.w-10.h-10.justify-center.rounded-lg.focus:outline-none.focus:ring-2.focus:ring-gray-500{"aria-controls" => "navbar-default", "aria-expanded" => "false", "data-action" => "click->drawer#toggle", :type => "button"}
+  %header.wrapper.grid-container.w-full.px-5{:class => "pt-2.5 lg:px-6 2xl:px-0"}
+    .col-span-full.flex.items-center.justify-center{:class => "max-h-[70px] lg:justify-between lg:gap-x-6"}
+      .flex.items-center.justify-center.w-8.h-8{class: "lg:py-2 lg:hidden"}
+        %button.inline-flex.flex-col.gap-y-2.items-center.p-2.w-10.h-10.justify-center.rounded-lg{class: "focus:outline-none focus:ring-2 focus:ring-gray-500", "aria-controls" => "navbar-default", "aria-expanded" => "false", "data-action" => "click->drawer#toggle", :type => "button"}
           %span.sr-only Open main menu
-          %svg.bg-black.dark:bg-sand{:fill => "currentColor", :height => "2", :viewbox => "0 0 26 2", :width => "26", :xmlns => "http://www.w3.org/2000/svg"}
+          %svg.bg-black{class: "dark:bg-sand", :fill => "currentColor", :height => "2", :viewbox => "0 0 26 2", :width => "26", :xmlns => "http://www.w3.org/2000/svg"}
             %line{"stroke-width" => "2", :x2 => "26", :y1 => "1", :y2 => "1"}
-          %svg.bg-black.dark:bg-sand{:fill => "currentColor", :height => "2", :viewbox => "0 0 26 2", :width => "26", :xmlns => "http://www.w3.org/2000/svg"}
+          %svg.bg-black{class: "dark:bg-sand", :fill => "currentColor", :height => "2", :viewbox => "0 0 26 2", :width => "26", :xmlns => "http://www.w3.org/2000/svg"}
             %line{"stroke-width" => "2", :x2 => "26", :y1 => "1", :y2 => "1"}
-      .flex.items-center.gap-x-4.xl:gap-x-8.w-full.justify-center.lg:justify-start
+      .flex.items-center.gap-x-4{class: "xl:gap-x-8 w-full justify-center lg:justify-start"}
         = link_to root_path, class: 'absolute lg:relative left-1/2 lg:left-0 lg:-translate-x-0 -translate-x-1/2 flex items-center space-x-3' do
           = image_tag "logo_small_no_label.svg"
-          %span.uppercase.font-sans.font-semibold.mb-0.dark:text-sand.text-body.lg:text-body-sm.xl:text-body-sm= Spree::Store.default.name
+          %span.uppercase.font-sans.font-semibold.mb-0{class: "dark:text-sand text-body lg:text-body-sm xl:text-body-sm"}
+            = Spree::Store.default.name
         - categories = taxonomies.first
-        - navMobileClasses = '
-        - categories-menu bg-white
-        - fixed top-0 left-0 z-40 w-[80%] max-w-[400px] min-w-[270px] h-full
-        - transition-transform duration-300 ease-in-out -translate-x-full
-        - flex flex-col
-        - lg:bg-sand dark:bg-black dark:text-white text-black dark:lg:text-sand
-        - px-8 py-5 text-body-sm'
-        - navDesktopClasses = '
-        - lg:relative lg:z-0 lg:h-auto lg:max-h-[70px] lg:transition-none lg:translate-x-0
-        - lg:flex-row lg:items-center
-        - dark:lg:text-sand
-        - lg:p-0'
+        - navMobileClasses = 'categories-menu bg-white fixed top-0 left-0 z-40 w-[80%] max-w-[400px] min-w-[270px] h-full transition-transform duration-300 ease-in-out -translate-x-full flex flex-col lg:bg-sand dark:bg-black dark:text-white text-black dark:lg:text-sand px-8 py-5 text-body-sm'                
+        - navDesktopClasses = 'lg:relative lg:z-0 lg:h-auto lg:max-h-[70px] lg:transition-none lg:translate-x-0 lg:flex-row lg:items-center dark:lg:text-sand lg:p-0'
         %nav{:class => "#{navMobileClasses + navDesktopClasses} text-", "data-drawer-target" => "drawer"}
-          %button.w-8.h-8.self-start.lg:hidden{"aria-controls" => "navbar-default", "aria-expanded" => "false", :class => "-ml-[5px]", "data-action" => "click->drawer#toggle", :type => "button"}
+          %button.w-8.h-8.self-start{"aria-controls" => "navbar-default", "aria-expanded" => "false", :class => "-ml-[5px] lg:hidden", "data-action" => "click->drawer#toggle", :type => "button"}
             %span.sr-only Close main menu
             %svg.w-8.h-8.fill-gray-500
               %use{"xlink:href" => "#{image_path('remixicon.symbol.svg')}#ri-close-line"}
@@ -40,11 +31,11 @@
               item_classes: 'font-sans-md',             |
               current_item_classes: 'text-solidus-red', |
               )) if categories                          |
-          .lg:hidden.mt-auto
+          %div{class: "lg:hidden.mt-auto"}
             .flex.justify-between
               = render "shared/navigation/theme_switcher"
               = link_to "https://solidus.io", class:"flex flex-row items-center gap-1" do
-                %span.font-semibold.text-black.dark:text-white solidus.io
-                %svg.w-5.h-5.fill-black.dark:fill-white
+                %span.font-semibold.text-black{class: "dark:text-white"} solidus.io
+                %svg.w-5.h-5.fill-black{class: "dark:fill-white"}
                   %use{"xlink:href" => "#{image_path('remixicon.symbol.svg')}#ri-arrow-right-up-line"}
       = render 'layouts/top_bar', taxons: taxons, taxon: taxon

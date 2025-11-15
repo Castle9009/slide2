@@ -1,10 +1,10 @@
 window.Solidus = {};
 
-Solidus.mountedAt = () =&gt; {
-return '#{Rails.application.routes.url_helpers.spree_path(trailing_slash: true)}';
+Solidus.mountedAt = () => {
+return '<%= Rails.application.routes.url_helpers.spree_path(trailing_slash: true) %>';
 };
 
-Solidus.pathFor = (path) =&gt; {
+Solidus.pathFor = (path) => {
 const hostname = window.location.hostname;
 const protocol = window.location.protocol;
 const port = window.location.port;
@@ -14,5 +14,5 @@ return locationOrigin + Solidus.mountedAt() + path;
 
 Solidus.routes = {
 states_search: Solidus.pathFor('api/states'),
-apply_coupon_code: (order_id) =&gt; Solidus.pathFor('api/orders/' + order_id + '/coupon_codes')
+apply_coupon_code: (order_id) => Solidus.pathFor('api/orders/' + order_id + '/coupon_codes')
 };

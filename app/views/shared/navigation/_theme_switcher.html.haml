@@ -1,8 +1,6 @@
 - base_toggle_icon_class = 'absolute top-[3px] p-0.5 h-[22px] w-[22px] transition-opacity duration-200'
 %label#theme-switch-component.relative.inline-flex.items-center.cursor-pointer.m-0{"data-controller" => "theme-switcher"}
-  = check_box_tag nil, nil, nil, class: 'sr-only peer', data: {                  |
-      theme_switcher_target: "themeSwitch", action: "theme-switcher#toggleTheme" |
-    }                                                                            |
+  = check_box_tag nil, nil, nil, class: 'sr-only peer', data: {theme_switcher_target: "themeSwitch", action: "theme-switcher#toggleTheme"}
   .relative.flex.items-center.w-14.h-7.bg-black.rounded-full.dark:bg-sand.border.border-black.after:bg-sand.after:rounded-full.after:transition-all.dark:after:bg-black.dark:after:translate-x-0.peer-focus:outline-none{:class => "py-0.5 px-[3px] after:content-[''] after:h-[22px] after:w-[22px] after:translate-x-[120%]"}
   %svg{:class => "#{base_toggle_icon_class} left-[3px] opacity-100 dark:opacity-0 fill-sand"}
     %use{"xlink:href" => "#{image_path('remixicon.symbol.svg')}#ri-sun-line"}

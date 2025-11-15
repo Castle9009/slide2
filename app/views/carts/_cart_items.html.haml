@@ -1,10 +1,5 @@
 - order = order_form.object
-- is_order_empty = (
-- order.adjustments.nonzero.exists? ||
-- order.line_item_adjustments.nonzero.exists? ||
-- order.shipment_adjustments.nonzero.exists? ||
-- order.shipments.any?
-- )
+- is_order_empty = ( order.adjustments.nonzero.exists? || order.line_item_adjustments.nonzero.exists? || order.shipment_adjustments.nonzero.exists? || order.shipments.any?)
 %section.flex.flex-col
   = render(                              |
       partial: 'carts/cart_item',        |

@@ -57,7 +57,7 @@ class BreadcrumbsComponent < ViewComponent::Base
 
     @crumbs = [
       { name: t('spree.home'), url: helpers.root_path },
-      { name: t('spree.products'), url: helpers.products_path }
+      { name: t('spree.products'), url: helpers.products_path }#t('spree.products'), url: helpers.products_path }
     ]
 
     if(taxon)

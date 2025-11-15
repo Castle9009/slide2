@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-SolidusSubscriptions.configure do |config|
+# SolidusSubscriptions.configure do |config|
   # ========================================= Basic config =========================================
 
   # The ActiveRecord model users can subscribe to.
@@ -111,4 +111,4 @@ SolidusSubscriptions.configure do |config|
   # overriding the `extra_attributes` method on a subclass
   #
   # config.order_creator_class = 'SolidusSubscriptions::OrderCreator'
-end
+# end

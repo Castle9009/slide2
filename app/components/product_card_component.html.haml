@@ -1,17 +1,8 @@
 %body
   - title_text_classes = 'text-body-20 md:text-body'
-  - price_classes =
-  - @home_collection ?
-  - 'text-body-xs lg:text-body lg:ml-4 lg:pb-[2px]' :
-  - 'ml-4 text-body md:text-body-sm lg:text-body pb-[4px] md:pb-[2px] xl:pb-[4px]'
-  - text_flex_classes =
-  - @home_collection ?
-  - 'lg:flex justify-between items-end' :
-  - 'flex justify-between items-end'
-  - padding_classes =
-  - @home_collection ?
-  - 'p-3 md:p-6' :
-  - 'p-6'
+  - price_classes = @home_collection ? 'text-body-xs lg:text-body lg:ml-4 lg:pb-[2px]' : 'ml-4 text-body md:text-body-sm lg:text-body pb-[4px] md:pb-[2px] xl:pb-[4px]'
+  - text_flex_classes = @home_collection ? 'lg:flex justify-between items-end' : 'flex justify-between items-end'
+  - padding_classes = @home_collection ? 'p-3 md:p-6' : 'p-6'
   %li{:class => "aspect-square bg-gray-50 w-full rounded-lg md:rounded-xl lg:rounded-2xl  #{additional_classes}", :id => "product_#{product.id}", :itemscope => "", :itemtype => "http://schema.org/Product"}
     %article{:class => "h-full flex flex-col #{padding_classes}"}
       %section.product-card_image.h-full

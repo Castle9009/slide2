@@ -1,17 +1,20 @@
 !!!
 %html{:lang => "#{I18n.locale}"}
   %head
-    %meta{:content => "text/html; charset=UTF-8", "http-equiv" => "Content-Type"}/
-    %meta{:charset => "utf-8"}/
+    %meta{:content => "text/html; charset=UTF-8", "http-equiv" => "Content-Type"}
+    %meta{:charset => "utf-8"}
     %title= title
-    %meta{:content => "width=device-width, initial-scale=1", :name => "viewport"}/
+    %meta{:content => "width=device-width, initial-scale=1", :name => "viewport"}
     != meta_data_tags
     = canonical_tag(current_store.url)
     = csrf_meta_tags
+
     = stylesheet_link_tag "tailwind", "data-turbo-track": "reload"
     = javascript_include_tag 'solidus_starter_frontend'
     = stylesheet_link_tag 'solidus_starter_frontend', media: 'screen'
+
     = javascript_importmap_tags
+
     = favicon_link_tag '/storefront_favicon.svg', type: 'image/svg+xml', rel: 'icon'
     = favicon_link_tag '/storefront_favicon.ico', rel: 'icon', type: 'image/ico'
     :javascript
@@ -22,13 +25,7 @@
     .min-h-screen.grid{:class => "grid-rows-[auto_1fr_auto]"}
       = render 'layouts/header', taxons: @taxons, taxon: @taxon
       %main
-        = render BreadcrumbsComponent.new(                        |
-            taxon: @taxon,                                        |
-            item_classes: 'text-body-xs text-gray-500',           |
-            separator_classes: 'text-body-xs text-gray-500 ml-2', |
-            container_classes: 'flex gap-2',                      |
-            wrapper_classes: 'wrapper mt-4'                       |
-          )                                                       |
+        = render BreadcrumbsComponent.new(taxon: @taxon, item_classes: 'text-body-xs text-gray-500', separator_classes: 'text-body-xs text-gray-500 ml-2', container_classes: 'flex gap-2', wrapper_classes: 'wrapper mt-4')
         - if flash_messages.present?
           = flash_messages
         = yield

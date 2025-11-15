@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-ruby "3.2.3"
+ruby "3.3.0"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~>7.1"
@@ -39,7 +39,7 @@ gem 'solidus_affirm', github: 'solidusio-contrib/solidus_affirm'
 # gem 'solidus_active_shipping', github: "solidusio-contrib/solidus_active_shipping"
 gem 'solidus_webhooks'
 gem 'solidus_graphql_api'
-gem 'solidus_subscriptions', github: 'solidusio/solidus_subscriptions'
+# gem 'solidus_subscriptions', github: 'solidusio/solidus_subscriptions'
 gem 'solidus_i18n'
 gem 'rails-i18n'
 gem 'kaminari-i18n'

@@ -1,8 +1,4 @@
-- schema_properties = {
-- itemprop: 'offers',
-- itemscope: true,
-- itemtype: 'http://schema.org/Offer'
-- }
+- schema_properties = { itemprop: 'offers', itemscope: true, itemtype: 'http://schema.org/Offer' }
 = form_for :order, url: cart_line_items_path, html: schema_properties, :onload => "setupToCartBtnPriceChangeEvt(#{product.price})" do |f|
   - if product_variants_with_options(product).any?
     .variant-container
